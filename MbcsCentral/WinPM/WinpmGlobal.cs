@@ -733,6 +733,7 @@ namespace MbcsCentral.WinPM
             nam2f = " ";
             nam1l = " ";
             nam2l = " ";
+            string lastName = " ";
             if (ten.AlternateBillingAddressFlag)
             {
                 nam1 = ten.AltBillName;
@@ -764,8 +765,8 @@ namespace MbcsCentral.WinPM
                     nam1f = nam1.Substring(0, i);
                 }
 
-                nam2 = ten.AltBillAdd1;
-                nam2 = nam2.TrimEnd();
+                //nam2 = ten.AltBillAdd1;
+                //nam2 = nam2.TrimEnd();
                 if (nam2.Length > 0)
                 {
                     if (nam2.ToUpper().EndsWith("JR."))
@@ -807,21 +808,66 @@ namespace MbcsCentral.WinPM
                 }
                 if (z != -1)
                 {
-                    nam1 = nam;
-                    z2 = nam.IndexOf(",");
+                    //nam1 = nam;
+                    //z2 = nam.IndexOf(",");
+                    //if (z2 > -1)
+                    //{
+                    //    nam1l = nam.Substring( z2 + 1);
+                    //    if (nam1.StartsWith( " "))
+                    //        nam1 = nam1.Substring(1);
+                    //    nam1l = nam.Substring(0, z2 );
+                    //    if (z - z2 > 1)
+                    //        nam1f = nam.Substring(z2 + 1, z - z2 - 1);
+                    //    else
+                    //        nam1.Substring(z2);
+                    //    nam2l = nam.Substring(0, z2 );
+                    //    nam2f = nam.Substring( z1);
+                    //}
+                    nam1 = nam.Substring(0, z);
+                    nam2 = nam.Substring(z1);
+
+                    z2 = nam1.IndexOf(",");
                     if (z2 > -1)
                     {
-                        nam1l = nam.Substring( z2 + 1);
-                        if (nam1.StartsWith( " "))
+                        nam1l = nam1.Substring(z2 + 1);
+                        if (nam1.StartsWith(" "))
                             nam1 = nam1.Substring(1);
-                        nam1l = nam.Substring(0, z2 );
+                        nam1l = nam1.Substring(0, z2);
+                        lastName = nam1l;
                         if (z - z2 > 1)
-                            nam1f = nam.Substring(z2 + 1, z - z2 - 1);
+                            nam1f = nam1.Substring(z2 + 1, z - z2 - 1);
                         else
                             nam1.Substring(z2);
-                        nam2l = nam.Substring(0, z2 );
-                        nam2f = nam.Substring( z1);
+                        //nam2l = nam2.Substring(0, z2);
+                        //nam2f = nam2.Substring(z2 - 1);
                     }
+                    else
+                    {
+                        nam1f = nam1;
+                        nam1l = "";
+                    }
+
+                    z2 = nam2.IndexOf(",");
+                    if (z2 > -1)
+                    {
+                        nam2l = nam2.Substring(z2 + 1);
+                        if (nam2.StartsWith(" "))
+                            nam2 = nam2.Substring(1);
+                        nam2l = nam2.Substring(0, z2);
+                        if (z - z2 > 1)
+                            nam2f = nam2.Substring(z2 + 1, z - z2 - 1);
+                        else
+                            nam2.Substring(z2);
+                        nam2l = nam2.Substring(0, z2);
+                        nam2f = nam2.Substring(z2+1);
+                    }
+                    else
+                    {
+                        nam2f = nam2;
+                        nam2l = lastName;
+                    }
+                    //
+
                 }
                 else
                 {

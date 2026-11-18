@@ -139,7 +139,8 @@ namespace MbcsCentral.WinPM
             {
                 Expander.Visibility = System.Windows.Visibility.Visible;
                 cmdTenants.Content = "<<TENANTS";
-                this.Width = colMain.Width.Value + colAction.Width.Value + colTenant.Width.Value + 20;
+                //this.Width = colMain.Width.Value + colAction.Width.Value + colTenant.Width.Value + 220;
+                this.Width = 891.0;
                 cmdAdd.IsEnabled = true;
                 OneFlag = true;
                 txtTenantNumber.Focus();
@@ -148,7 +149,8 @@ namespace MbcsCentral.WinPM
             {
                 Expander.Visibility = System.Windows.Visibility.Collapsed;
                 cmdTenants.Content="TENANTS>>";
-                this.Width = colMain.Width.Value + colAction.Width.Value + 20;
+                //this.Width = colMain.Width.Value + colAction.Width.Value + 80;
+                this.Width = 691.0;
                 cmdAdd.IsEnabled = false;
                 OneFlag = false;
             }
@@ -162,6 +164,7 @@ namespace MbcsCentral.WinPM
 
         private void formLeaseLetter_Loaded(object sender, RoutedEventArgs e)
         {
+            this.Width = 891.0;
             cont = Control.load(clientId);
             DateTime dt = System.DateTime.Now;
             dtLetter.SelectedDate = dt;

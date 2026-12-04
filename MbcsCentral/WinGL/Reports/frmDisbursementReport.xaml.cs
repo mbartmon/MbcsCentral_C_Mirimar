@@ -198,9 +198,11 @@ namespace MbcsCentral.WinGL
             }
             parms.CollectionAccountOne = ((Accounts)lstCollectionsOne.SelectedItem).Key;
             parms.CollectionAccountTwo = ((Accounts)lstCollectionsTwo.SelectedItem).Key;
+            parms.CollectionAccountThree = ((Accounts)lstCollectionsThree.SelectedItem).Key;
             rpt.BalanceAccount = parms.BalanceAccount;
             rpt.CollectionAccount1 = parms.CollectionAccountOne;
-            rpt.CollectionAccount2 = parms.CollectionAccountTwo; 
+            rpt.CollectionAccount2 = parms.CollectionAccountTwo;
+            rpt.CollectionAccount3 = parms.CollectionAccountThree;
             rpt.Company = parms.Company;
             rpt.CompanyName = parms.CompanyName;
             rpt.Department = parms.Department;

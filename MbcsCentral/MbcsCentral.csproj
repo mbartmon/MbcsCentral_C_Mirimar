@@ -611,6 +611,9 @@
     <Compile Include="Accounts.cs" />
     <Compile Include="ClientEmails.cs" />
     <Compile Include="clsDbOle.cs" />
+    <Compile Include="DatabaseEdit\frmSpecialRepairs.xaml.cs">
+      <DependentUpon>frmSpecialRepairs.xaml</DependentUpon>
+    </Compile>
     <Compile Include="DatabaseEdit\SqlCreateSchemaAndTables.cs" />
     <Compile Include="DatabaseEdit\Data\DataObject.cs" />
     <Compile Include="DatabaseEdit\Data\DataTransfer.cs" />
@@ -1306,6 +1309,10 @@
     <Page Include="DatabaseEdit\frmDatabasesEdit.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DatabaseEdit\frmSpecialRepairs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="DataMigration\frmProgress.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -24,7 +24,8 @@ namespace MbcsCentral.WinGL {
 	    public const string SQL_COL_SOURCE = "Source";
 	    public const string SQL_COL_VENDOR_NUMBER = "VendorNumber";
 	    public const string SQL_COL_DESCRIPTION = "Description";
-
+        public const string SQL_COL_MAJOR_CATEGORY = "MajorCategory";
+        public const string SQL_COL_MINOR_CATEGORY = "MinorCategory";
         public const string SQL_COL_BALANCE = "Balance";
 
         static string SQL_LOAD = "SELECT " +
@@ -40,7 +41,9 @@ namespace MbcsCentral.WinGL {
                 "[" + SQL_COL_JOURNAL + "]," +
                 "[" + SQL_COL_SOURCE + "]," +
                 "[" + SQL_COL_VENDOR_NUMBER + "]," +
-                "[" + SQL_COL_DESCRIPTION + "]" +
+                "[" + SQL_COL_DESCRIPTION + "]," +
+                "[" + SQL_COL_MAJOR_CATEGORY + "]," +
+                "[" + SQL_COL_MINOR_CATEGORY + "]" +
                 " FROM " + TABLE +
                 " WHERE " + "[" + SQL_COL_INDEX_NUMBER + "] = ?;";
 
@@ -57,7 +60,9 @@ namespace MbcsCentral.WinGL {
 			    "[" + SQL_COL_JOURNAL + "]," +
 			    "[" + SQL_COL_SOURCE + "]," +
 			    "[" + SQL_COL_VENDOR_NUMBER + "]," +
-			    "[" + SQL_COL_DESCRIPTION + "]" +
+			    "[" + SQL_COL_DESCRIPTION + "]," +
+                "[" + SQL_COL_MAJOR_CATEGORY + "]," +
+                "[" + SQL_COL_MINOR_CATEGORY + "]" +
 			    " FROM " + TABLE + ";";
 
 	    static string SQL_INSERT = "INSERT INTO " + TABLE + " (" +
@@ -87,7 +92,9 @@ namespace MbcsCentral.WinGL {
 			    "[" + SQL_COL_JOURNAL + "]='?'," +
 			    "[" + SQL_COL_SOURCE + "]='?'," +
 			    "[" + SQL_COL_VENDOR_NUMBER + "]='?'," +
-			    "[" + SQL_COL_DESCRIPTION + "]='?'" +
+			    "[" + SQL_COL_DESCRIPTION + "]='?'," +
+                "[" + SQL_COL_MAJOR_CATEGORY + "]='?'," +
+                "[" + SQL_COL_MINOR_CATEGORY + "]='?'" +
 			    " WHERE " + "[" + SQL_COL_INDEX_NUMBER + "] = ?;";
 
         static string SQL_LOAD_BY_ACCOUNT = "SELECT " +
@@ -200,7 +207,9 @@ namespace MbcsCentral.WinGL {
 	    protected string m_Source;
 	    protected string m_VendorNumber;
 	    protected string m_Description;
-	    protected bool m_isChanged;
+        protected string m_MajorCategory;
+        protected string m_MinorCategory;
+        protected bool m_isChanged;
 
 	    public Transactions() : base(TABLE, SQL_COL_INDEX_NUMBER, SQL_LOAD, SQL_LOAD_ALL, SQL_INSERT, SQL_UPDATE, GlobalShared.CN)
 	    {
@@ -248,7 +257,9 @@ namespace MbcsCentral.WinGL {
                     else
                         AccountName = "";
                 }
-		    } catch (SqlException ex) {
+                MajorCategory = (string)(Convert.IsDBNull(dr[SQL_COL_MAJOR_CATEGORY]) ? "" : dr[SQL_COL_MAJOR_CATEGORY]);
+                MinorCategory = (string)(Convert.IsDBNull(dr[SQL_COL_MINOR_CATEGORY]) ? "" : dr[SQL_COL_MINOR_CATEGORY]);
+            } catch (SqlException ex) {
 		    }
 		    return this;
 
@@ -587,14 +598,14 @@ namespace MbcsCentral.WinGL {
 	    {
             m_Description = m_Description.Replace("'", "`");
             if (m_IndexNumber > 0 ) {
-			    string[] values = {m_Date.ToString(), m_CompanyNumber.ToString(), m_DepartmentNumber.ToString(), m_FiscalYear.ToString(), m_AccountNumber.ToString(), m_CheckNumber.ToString(), m_Amount.ToString(), m_RecFlag.ToString(), m_Journal, m_Source, m_VendorNumber, m_Description, m_IndexNumber.ToString()};
+			    string[] values = {m_Date.ToString(), m_CompanyNumber.ToString(), m_DepartmentNumber.ToString(), m_FiscalYear.ToString(), m_AccountNumber.ToString(), m_CheckNumber.ToString(), m_Amount.ToString(), m_RecFlag.ToString(), m_Journal, m_Source, m_VendorNumber, m_Description, m_MajorCategory, m_MinorCategory, m_IndexNumber.ToString()};
 			    if (this.updateRecord(m_IndexNumber.ToString(), values)) {
 				    return true;
 			    } else {
 				    return false;
 			    }
 		    } else {
-			    string[] values = {m_Date.ToString(), m_CompanyNumber.ToString(), m_DepartmentNumber.ToString(), m_FiscalYear.ToString(), m_AccountNumber.ToString(), m_CheckNumber.ToString(), m_Amount.ToString(), m_RecFlag.ToString(), m_Journal, m_Source, m_VendorNumber, m_Description};
+			    string[] values = {m_Date.ToString(), m_CompanyNumber.ToString(), m_DepartmentNumber.ToString(), m_FiscalYear.ToString(), m_AccountNumber.ToString(), m_CheckNumber.ToString(), m_Amount.ToString(), m_RecFlag.ToString(), m_Journal, m_Source, m_VendorNumber, m_Description, m_MajorCategory, m_MinorCategory };
 			    m_IndexNumber = this.insertRecord(values);
 			    if (m_IndexNumber >= 0) {
 				    return true;
@@ -699,6 +710,14 @@ namespace MbcsCentral.WinGL {
 		    get { return m_Description; }
 	    }
 
+        public string MajorCategory { 
+            get { return m_MajorCategory; }
+            set { m_MajorCategory = value; OnPropertyChanged("MajorCategory"); }
+        }
+        public string MinorCategory { 
+            get { return m_MinorCategory; }
+            set { m_MinorCategory = value; OnPropertyChanged("MinorCategory"); }
+        }
         public string AccountName { get; set; }
     }
 }

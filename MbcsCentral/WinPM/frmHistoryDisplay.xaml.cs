@@ -103,6 +103,7 @@ namespace MbcsCentral.WinPM
             rpt.FontSize = 10;
             string lastDate = "";
             rpt.PrintHeader();
+            rpt.PrintPageLine();
             bool firstLine = true;
             decimal[] Totals = new decimal[3];
 
@@ -272,17 +273,23 @@ namespace MbcsCentral.WinPM
             rpt.TopMargin = (float)10;
             rpt.BottomMargin = (float)50; // 55;
             rpt.BottomOffset = (float)50; // 65;
+
+            Building bld = Building.loadByBuildingNumber(histMaster[0].BuildingNumber, 1);
             object[,] headers = new object[7, 2];
-            headers[0, 0] = string.Format("History for Tenant: {0}{1}      " + rpt.PageTag, histMaster[0].BuildingNumber, histMaster[0].TenantNumber);
+            headers[0, 0] = string.Format("History for Tenant: {0}{1}      pg:" + rpt.PageTag, histMaster[0].BuildingNumber, histMaster[0].TenantNumber);
             headers[0, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
             headers[1, 0] = String.Format("              Name: {0}", histMaster[0].TenantName);
             headers[1, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
-            headers[2, 0] = string.Format("              From: {0:MM/yyyy} to {1:MM/yyyy}", dtStart.SelectedDate, dtEnd.SelectedDate);
+            headers[2,0] = String.Format("              Apt: {0}  Bld: {1}", histMaster[0].Apartment, bld.Address1);
             headers[2, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
+           
+            headers[2, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
+            headers[3, 0] = string.Format("              From: {0:MM/yyyy} to {1:MM/yyyy}", dtStart.SelectedDate, dtEnd.SelectedDate);
+            headers[3, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
             if (chkSelect.IsChecked.Value)
-                headers[4, 0] = string.Format("{0:7} {1:18} {2:10}", "Date   ", "Type".PadRight(18), "Amount".PadLeft(10));
+                headers[5, 0] = string.Format("{0:7} {1:18} {2:10}", "Date   ", "Type".PadRight(18), "Amount".PadLeft(10));
             else
-                headers[4, 0] = string.Format("{0:7} {1:18} {2:10} {3:10} {4:10} {5:7} {6:10} {7:10}", "Date   ", "Type".PadRight(16), "Amount".PadLeft(6), "Arrears".PadLeft(10), "Paid".PadLeft(5), "Date".PadLeft(6), "Balance".PadLeft(14), "Notes".PadLeft(6));
+                headers[5, 0] = string.Format("{0:7} {1:18} {2:10} {3:10} {4:10} {5:7} {6:10} {7:10}", "Date   ", "Type".PadRight(16), "Amount".PadLeft(6), "Arrears".PadLeft(10), "Paid".PadLeft(5), "Date".PadLeft(6), "Balance".PadLeft(14), "Notes".PadLeft(6));
             headers[4, 1] = new Font("Courier New", 12, System.Drawing.FontStyle.Bold);
             rpt.HeaderLines = headers;
             doPrint();

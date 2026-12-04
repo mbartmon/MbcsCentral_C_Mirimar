@@ -279,12 +279,18 @@
                             Background="BurlyWood"
                             Click="cmdRepair_Click"
                             Content="Repair Database" />
+                    <Button x:Name="cmdSpecialRepairs"
+                        Margin="20,5,20,0"
+                        Background="BurlyWood"
+                        Content="Special Repairs"
+                        Height="25"
+                        Click="cmdSpecialRepairs_Click"/>
                 </StackPanel>
                 <TextBlock Grid.Row="2"
                            Grid.Column="2"
                            Grid.ColumnSpan="4"
-                           Margin="114,0,212.231,0"
-                           HorizontalAlignment="Center">
+                           Margin="0,0,0,67"
+                           HorizontalAlignment="Center" Grid.RowSpan="2" Width="291">
                     <Span Foreground="Red">RED</Span>
                     highlight indicates current selection</TextBlock>
                 <Button Name="cmdChangeDatabase"

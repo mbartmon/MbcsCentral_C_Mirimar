@@ -478,6 +478,11 @@ namespace MbcsCentral
             }
         }
 
+        private void cmdSpecialRepairs_Click(object sender, RoutedEventArgs e)
+        {
+            frmSpecialRepairs frm = new frmSpecialRepairs(m_ThisApp);
+            frm.ShowDialog();
+        }
         private void cmdEdit_Click(object sender, RoutedEventArgs e)
         {
             frmDatabasesEdit frm = new frmDatabasesEdit(m_ThisApp);

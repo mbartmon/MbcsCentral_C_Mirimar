@@ -115,7 +115,7 @@ namespace MbcsCentral.WinGL
 			string amt = null;
 
 			yr = rptYear;
-			stdate = "01/01/" + yr.ToString("####");
+			stdate = rptMonth + "/01/" + yr.ToString("####");
 			endate = rptMonth.ToString("00") + "/" + DateTime.DaysInMonth(yr, rptMonth).ToString("##") + "/" + yr.ToString("####");
 
 			tblbal = Balances.load(Company, Department, BalanceAccount);
@@ -151,7 +151,7 @@ namespace MbcsCentral.WinGL
 					if (!first) {
 						xsql = xsql + " OR ";
 					}
-					xsql = xsql + "Journal LIKE '%" + Strings.Trim(Journals[j]) + "'";
+					xsql = xsql + "Journal = '" + Strings.Trim(Journals[j]) + "'";
 					first = false;
 				}
 			}
@@ -237,9 +237,10 @@ namespace MbcsCentral.WinGL
 				cb = -Transactions.AccountBalance(Company, CollectionAccount1, sdt, edt, Department);
 				//MessageBoxCustom.Show("Collection 1: " + cb.ToString());
 				cb -= Transactions.AccountBalance(Company, CollectionAccount2, sdt, edt, Department);
-				//MessageBoxCustom.Show("Collection 2: " + cb.ToString());
+                //MessageBoxCustom.Show("Collection 2: " + cb.ToString());
+                cb -= Transactions.AccountBalance(Company, CollectionAccount3, sdt, edt, Department);
 
-				nb = ob - gtotal + cb;
+                nb = ob - gtotal + cb;
 				rpt.PrintPageLine();
 				rpt.PrintPageLine(Strings.Space(20) + "  old balance       collections     disbursements     new balance");
 				rpt.PrintPageLine(Strings.Space(20) + ob.ToString("########0.00").PadLeft(13) + "  +  " + cb.ToString("#########0.00").PadLeft(13) + "  -  " + gtotal.ToString("#########0.00").PadLeft(13) + " = " + nb.ToString("#########0.00").PadLeft(13));
